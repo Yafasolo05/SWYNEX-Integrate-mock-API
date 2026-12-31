@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Mock GET /api/services shows loading state and renders all 24 synthetic services; valid POST /api/bookings shows loading state and confirms booking","Pending verification of final screenshots",PENDING,"Screenshots/01-loading-services.png; Screenshots/02-loaded-catalog.png; Screenshots/03-booking-loading-and-pass.png"
+T02,Missing or empty input,"Form blocks submission and shows inline required-field error messages","Pending verification of screenshot",PENDING,"Screenshots/04-empty-error.png"
+T03,Constraint violation,"Form blocks invalid slot (e.g., 25:99) or negative price with actionable validation error","Pending verification of screenshot",PENDING,"Screenshots/05-constraint-error.png"

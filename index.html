@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWYNEX Task 03 — Mock API Integration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Service Booking Platform</h1>
+      <p class="subtitle">Task 03: Mock Service &amp; Booking API Integration (Synthetic Data)</p>
+    </div>
+  </header>
+
+  <main class="container">
+ 
+    <section class="card controls-bar">
+      <div>
+        <strong>Mock Endpoint Status:</strong>
+        <span id="api-status" class="status-badge">Idle</span>
+      </div>
+      <div class="controls-actions">
+        <button id="reload-services-btn" type="button" class="btn btn-secondary">
+          GET /api/services (Reload)
+        </button>
+        <label class="toggle-label">
+          <input type="checkbox" id="simulate-error-toggle" />
+          Simulate API 500 Error
+        </label>
+      </div>
+    </section>
+
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Available Services</h2>
+        <span id="service-count" class="muted">0 records</span>
+      </div>
+
+   
+      <div id="catalog-loading" class="loading-box hidden" role="status" aria-live="polite">
+        <div class="spinner"></div>
+        <span>Fetching services from <code>GET /api/services</code>...</span>
+      </div>
+
+   
+      <div id="catalog-error" class="alert alert-error hidden" role="alert"></div>
+
+   
+      <div id="service-list" class="service-grid"></div>
+    </section>
+
+  
+    <section class="card" id="booking-section">
+      <h2>Book a Service (<code>POST /api/bookings</code>)</h2>
+      <p class="muted">Select a service above or enter the fields manually. All data is synthetic.</p>
+
+      <form id="booking-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="service_id">Service ID</label>
+            <input type="text" id="service_id" name="service_id" placeholder="SERVICE-0001" required />
+            <small class="error-msg" id="err-service_id"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Service Name</label>
+            <input type="text" id="name" name="name" placeholder="Sample A" required />
+            <small class="error-msg" id="err-name"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="duration_min">Duration (minutes)</label>
+            <input type="number" id="duration_min" name="duration_min" placeholder="60" min="1" required />
+            <small class="error-msg" id="err-duration_min"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="price">Price</label>
+            <input type="number" id="price" name="price" placeholder="150" min="0" step="0.01" required />
+            <small class="error-msg" id="err-price"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="available_slot">Available Slot (24h HH:MM)</label>
+            <input type="text" id="available_slot" name="available_slot" placeholder="11:00" required />
+            <small class="error-msg" id="err-available_slot"></small>
+          </div>
+        </div>
+
+        <button id="submit-btn" type="submit" class="btn btn-primary">
+          Submit Booking
+        </button>
+      </form>
+
+    
+      <div id="booking-loading" class="loading-box hidden" role="status" aria-live="polite">
+        <div class="spinner"></div>
+        <span>Submitting booking to <code>POST /api/bookings</code>...</span>
+      </div>
+
+    
+      <div id="booking-feedback" class="alert hidden" role="alert"></div>
+    </section>
+
+    <section class="card">
+      <h2>Booking History (Mock API Responses)</h2>
+      <div id="booking-history" class="muted">No bookings submitted yet.</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
